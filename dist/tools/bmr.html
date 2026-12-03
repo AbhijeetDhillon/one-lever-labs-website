@@ -11,10 +11,10 @@
   <meta name="theme-color" content="#f7f7f5">
   <script defer src="install.js"></script>
   <link rel="stylesheet" href="../styles.css?v=5">
-  <link rel="stylesheet" href="workout.css?v=14">
+  <link rel="stylesheet" href="workout.css?v=15">
   <script defer src="../oll-config.js?v=8"></script>
   <script defer src="../oll-services.js?v=2"></script>
-  <script defer src="bmr.js?v=6"></script>
+  <script defer src="bmr.js?v=7"></script>
 </head>
 <body class="fitness bmr-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -39,8 +39,9 @@
           <fieldset id="range" class="visual-estimate" aria-label="Visual body-fat estimate">
             <label>Picture guide <select id="guide"><option value="men">Men</option><option value="women">Women</option></select></label>
             <figure>
-              <img id="guide-image" src="body-fat-guide.webp?v=2" width="1536" height="1024" decoding="async" alt="Men's body-fat guide. Top row: 10–14%, 15–19%, and 20–24%. Bottom row: 25–34%, 35–44%, and 45% or higher.">
-              <figcaption>AI-generated examples for a rough estimate. Body fat can look different from person to person. <a id="guide-full-size" href="body-fat-guide.webp?v=2" target="_blank" rel="noopener">View larger image</a></figcaption>
+              <img id="guide-image" src="/tools/body-fat-guide.webp?v=3" width="1536" height="1024" decoding="async" alt="Men's body-fat guide. Top row: 10–14%, 15–19%, and 20–24%. Bottom row: 25–34%, 35–44%, and 45% or higher.">
+              <p id="guide-unavailable" class="guide-unavailable" role="status" hidden>The picture guide couldn’t load. Open the full-size image below or choose another estimation method.</p>
+              <figcaption>AI-generated examples for a rough estimate. Body fat can look different from person to person. <a id="guide-full-size" href="/tools/body-fat-guide.webp?v=3" target="_blank" rel="noopener">View larger image</a></figcaption>
             </figure>
             <label>Closest range in the pictures
               <select id="fat-band" required>
@@ -73,11 +74,12 @@
           </fieldset>
           <div class="calc-divider"></div>
           <section class="day-settings" aria-labelledby="day-settings-title">
-            <h3 id="day-settings-title">Movement and weight goal</h3>
+            <h3 id="day-settings-title">Movement and goals</h3>
             <fieldset class="plan-picker bmr-goal">
-              <legend>Weight goal</legend>
+              <legend>What are you working toward?</legend>
               <div class="plan-options">
                 <label><input type="radio" name="goal" value="maintain" checked><span>Maintain weight</span></label>
+                <label><input type="radio" name="goal" value="gain"><span>Gain muscle</span></label>
                 <label><input type="radio" name="goal" value="lose"><span>Lose weight</span></label>
               </div>
             </fieldset>

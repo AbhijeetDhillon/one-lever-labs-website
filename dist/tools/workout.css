@@ -159,11 +159,12 @@
 .visual-estimate img { display: block; width: 100%; height: auto; border: 1px solid #e7e5e2; border-radius: 12px; }
 .visual-estimate figcaption { margin-top: 7px; color: #57575b; font-size: .875rem; line-height: 1.5; }
 .visual-estimate figcaption a { color: #923505; text-decoration: underline; white-space: nowrap; }
+.guide-unavailable { margin: 0; padding: 12px; border: 1px solid #e7e5e2; border-radius: 12px; color: #454347; }
 .day-settings { display: grid; gap: 14px; min-width: 0; }
 .calc-form .day-settings h3 { font-size: 1.25rem; }
 .day-settings .activity-picker legend { font-size: 1rem; margin-bottom: 4px; }
-.calc-form .bmr-goal .plan-options { max-width: 365px; }
-.bmr-goal .plan-options span { padding-inline: 8px; text-align: center; }
+.calc-form .bmr-goal .plan-options { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 420px; }
+.bmr-goal .plan-options span { height: 100%; padding: 6px 5px; text-align: center; line-height: 1.25; }
 .bmr-page .calc-result dt { color: #3e3c41; font-weight: 650; }
 .bmr-page .calc-result dd.result-detail { color: #57575b; font-size: .925rem; font-weight: 400; line-height: 1.45; margin: 5px 0 0; }
 .bmr-page .calc-result .target dt, .bmr-page .calc-result .target dd.result-detail { color: inherit; }

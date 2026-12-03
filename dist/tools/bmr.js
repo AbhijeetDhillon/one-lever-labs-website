@@ -9,11 +9,11 @@
   ];
   const photoGuides = {
     men: {
-      image: "body-fat-guide.webp?v=2",
+      image: "/tools/body-fat-guide.webp?v=3",
       bands: [[10, 14], [15, 19], [20, 24], [25, 34], [35, 44], [45, 80]]
     },
     women: {
-      image: "body-fat-guide-women.webp",
+      image: "/tools/body-fat-guide-women.webp?v=3",
       bands: [[15, 19], [20, 24], [25, 29], [30, 39], [40, 49], [50, 80]]
     }
   };
@@ -44,6 +44,7 @@
   const read = (id) => $(id).valueAsNumber;
   const format = (value, digits) => new Intl.NumberFormat(undefined, { maximumFractionDigits: digits }).format(value);
   const kgPerPound = .45359237;
+  const muscleGainSurplus = .05;
 
   function range(values, suffix, digits = 0) {
     const numbers = values.map((value) => format(value, digits));
@@ -56,6 +57,7 @@
     const labels = bands.map(([low, high], index) =>
       index === bands.length - 1 ? low + "% or higher" : low + "–" + high + "%");
     const imageElement = $("guide-image");
+    setGuideUnavailable(false);
     imageElement.src = image;
     imageElement.alt = guide.selectedOptions[0].text + "'s body-fat guide. Top row: "
       + labels.slice(0, 3).join(", ") + ". Bottom row: " + labels.slice(3).join(", ") + ".";
@@ -68,6 +70,11 @@
       )),
       new Option("Enter my own range", "custom")
     );
+  }
+
+  function setGuideUnavailable(unavailable) {
+    $("guide-image").hidden = unavailable;
+    $("guide-unavailable").hidden = !unavailable;
   }
 
   function bodyFat() {
@@ -138,20 +145,26 @@
     const index = Number(form.elements.activity.value);
     const actual = activities[index];
     const rest = activities[Math.max(0, index - 1)];
-    const wantsWeightLoss = form.elements.goal.value === "lose";
-    const target = wantsWeightLoss ? rest : actual;
-    const caloriesFor = activity => range(basal.map(value => value * activity.factor), " calories/day");
+    const goal = form.elements.goal.value;
+    const caloriesFor = factor => range(basal.map(value => value * factor), " calories/day");
+    let targetFactor = actual.factor;
+    let targetNote = "A starting point for how much to eat to stay around your current weight on the day you described.";
+    if (goal === "gain") {
+      targetFactor *= 1 + muscleGainSurplus;
+      targetNote = "About " + Math.round(muscleGainSurplus * 100) + "% above maintenance, as a starting point for building muscle alongside strength training.";
+    } else if (goal === "lose") {
+      targetFactor = rest.factor;
+      targetNote = rest !== actual
+        ? "A starting estimate for weight loss, based on eating fewer calories than you may use that day."
+        : "This matches maintenance because you selected the lowest activity level. This calculator has no lower target for that day.";
+    }
     $("fat-used").textContent = range(fat, "%", 1);
     $("lean").textContent = inPounds ? range(lean.map(mass => mass / kgPerPound), " lb", 1) : range(lean, " kg", 1);
     $("bmr").textContent = range(basal, " calories/day");
-    $("maintenance").textContent = caloriesFor(actual);
-    $("rest-calories").textContent = caloriesFor(rest);
-    $("target").textContent = caloriesFor(target);
-    $("target-note").textContent = target !== actual
-      ? "A starting estimate for weight loss, based on eating fewer calories than you may use that day."
-      : wantsWeightLoss
-        ? "This matches maintenance because you selected the lowest activity level. This calculator has no lower target for that day."
-        : "A starting point for how much to eat to stay around your current weight on the day you described.";
+    $("maintenance").textContent = caloriesFor(actual.factor);
+    $("rest-calories").textContent = caloriesFor(rest.factor);
+    $("target").textContent = caloriesFor(targetFactor);
+    $("target-note").textContent = targetNote;
     $("rest-note").textContent = rest === actual
       ? "This matches your maintenance estimate because you already chose the least active day."
       : "About how many calories you’d use on a quieter day. We estimate it using the next lower activity level.";
@@ -166,6 +179,8 @@
     $("fold-a").value = $("fold-b").value = "";
   });
   $("guide").addEventListener("change", updateGuide);
+  $("guide-image").addEventListener("error", () => setGuideUnavailable(true));
+  $("guide-image").addEventListener("load", () => setGuideUnavailable(false));
   form.addEventListener("input", () => {
     updateCaliperEstimate();
     $("calc-error").hidden = true;
