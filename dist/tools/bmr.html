@@ -11,17 +11,17 @@
   <meta name="theme-color" content="#f7f7f5">
   <script defer src="install.js"></script>
   <link rel="stylesheet" href="../styles.css?v=5">
-  <link rel="stylesheet" href="workout.css?v=7">
+  <link rel="stylesheet" href="workout.css?v=14">
   <script defer src="../oll-config.js?v=8"></script>
   <script defer src="../oll-services.js?v=2"></script>
-  <script defer src="bmr.js?v=5"></script>
+  <script defer src="bmr.js?v=6"></script>
 </head>
 <body class="fitness bmr-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="fitness-header"><div class="wrap"><a href="../index.html" class="brand"><span class="logo-symbol"><img src="../logo.png" alt="" width="1254" height="1254"></span>One Lever Labs</a><div class="tool-links"><a href="index.html">Tools</a><a href="workout.html">Workout Plan</a></div></div></header>
   <main class="wrap fitness-main" id="main">
     <div class="bmr-intro">
-      <h1>BMR &amp;<br><span class="serif">Daily Calories</span></h1>
+      <h1>BMR &amp; <span class="serif">Daily Calories</span></h1>
       <p class="lede">Find your resting calorie needs and a daily target based on how active you are.</p>
     </div>
     <div class="calculator-grid">
@@ -32,14 +32,25 @@
             <label>Weight <input id="weight" type="number" inputmode="decimal" min="0.1" max="1500" step="any" required placeholder="80"></label>
             <label>Unit <select id="unit"><option value="kg">kg</option><option value="lb">lb</option></select></label>
           </div>
-          <label>Body-fat estimate
-            <select id="method"><option value="known">I know my percentage</option><option value="range">I can give a rough range</option><option value="caliper">I have skinfold caliper readings</option></select>
+          <label>How would you like to estimate body fat?
+            <select id="method"><option value="range">Estimate from pictures</option><option value="known">Enter my body-fat percentage</option><option value="caliper">Use skinfold caliper readings</option></select>
           </label>
-          <fieldset id="known"><label>Body fat (%) <input id="body-fat" type="number" inputmode="decimal" min="1" max="80" step="any" required placeholder="20"></label></fieldset>
-          <fieldset id="range" hidden disabled>
-            <button type="button" id="open-body-fat-guide" aria-haspopup="dialog">View body-fat guide</button>
-            <p class="fitness-note">Enter your lowest and highest plausible estimates. Use recent measurements when available.</p>
-            <div class="pair"><label>Low body fat (%) <input id="fat-low" type="number" inputmode="decimal" min="1" max="80" step="any" required placeholder="20"></label><label>High body fat (%) <input id="fat-high" type="number" inputmode="decimal" min="1" max="80" step="any" required placeholder="25"></label></div>
+          <fieldset id="known" hidden disabled><label>Body fat (%) <input id="body-fat" type="number" inputmode="decimal" min="1" max="80" step="any" required placeholder="20"></label></fieldset>
+          <fieldset id="range" class="visual-estimate" aria-label="Visual body-fat estimate">
+            <label>Picture guide <select id="guide"><option value="men">Men</option><option value="women">Women</option></select></label>
+            <figure>
+              <img id="guide-image" src="body-fat-guide.webp?v=2" width="1536" height="1024" decoding="async" alt="Men's body-fat guide. Top row: 10–14%, 15–19%, and 20–24%. Bottom row: 25–34%, 35–44%, and 45% or higher.">
+              <figcaption>AI-generated examples for a rough estimate. Body fat can look different from person to person. <a id="guide-full-size" href="body-fat-guide.webp?v=2" target="_blank" rel="noopener">View larger image</a></figcaption>
+            </figure>
+            <label>Closest range in the pictures
+              <select id="fat-band" required>
+                <option value="">Choose the closest match</option>
+              </select>
+            </label>
+            <fieldset id="custom-range" class="pair" hidden disabled aria-label="Custom body-fat range">
+              <label>Low body fat (%) <input id="fat-low" type="number" inputmode="decimal" min="1" max="80" step="any" required placeholder="20"></label>
+              <label>High body fat (%) <input id="fat-high" type="number" inputmode="decimal" min="1" max="80" step="any" required placeholder="25"></label>
+            </fieldset>
           </fieldset>
           <fieldset id="caliper" hidden disabled>
             <div class="pair">
@@ -61,51 +72,47 @@
             <div class="body-fat-preview"><strong>Estimated body fat</strong><output id="caliper-estimate" aria-live="polite">Enter your age and all three readings.</output></div>
           </fieldset>
           <div class="calc-divider"></div>
-          <fieldset class="activity-picker" aria-describedby="activity-guide">
-            <legend>How active is this day?</legend>
-            <p id="activity-guide">Pick the description that best matches your planned movement and training for this day.</p>
-            <div id="activity-options"></div>
-          </fieldset>
-          <div class="calc-toggles"><label><input type="checkbox" id="rest-day"> Rest day</label><label><input type="checkbox" id="fat-loss"> Fat-loss target</label></div>
+          <section class="day-settings" aria-labelledby="day-settings-title">
+            <h3 id="day-settings-title">Movement and weight goal</h3>
+            <fieldset class="plan-picker bmr-goal">
+              <legend>Weight goal</legend>
+              <div class="plan-options">
+                <label><input type="radio" name="goal" value="maintain" checked><span>Maintain weight</span></label>
+                <label><input type="radio" name="goal" value="lose"><span>Lose weight</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="activity-picker" aria-describedby="activity-guide">
+              <legend>What does your day look like?</legend>
+              <p id="activity-guide">Pick the option that matches your movement and workouts for the day you’re planning.</p>
+              <div id="activity-options"></div>
+            </fieldset>
+          </section>
           <button type="submit" class="primary">Calculate calories</button>
           <p id="calc-error" role="alert" hidden></p>
         </form>
       </section>
       <section class="fitness-panel calc-result" aria-labelledby="result-title">
         <h2 id="result-title" tabindex="-1">Your estimate</h2>
-        <div id="empty-result" class="result-preview"><p>Enter your measurements and choose an activity level to see your estimate.</p><ul><li><strong>Resting calories</strong> — energy used at rest.</li><li><strong>Maintenance</strong> — estimated energy used over the whole day.</li><li><strong>Meal-planning target</strong> — adjusted if you choose a rest-day or fat-loss target.</li></ul></div>
+        <div id="empty-result" class="result-preview"><p>See how many calories your body may use on the day you planned and on a quieter rest day.</p></div>
         <div id="result" hidden>
           <dl>
-            <div class="target"><dt>Meal-planning target</dt><dd id="target"></dd></div>
-            <div><dt>Estimated maintenance</dt><dd id="maintenance"></dd></div>
-            <div><dt>Estimated BMR</dt><dd id="bmr"></dd></div>
-            <div><dt>Lean body mass</dt><dd id="lean"></dd></div>
-            <div><dt>Body fat used</dt><dd id="fat-used"></dd></div>
+            <div class="target"><dt>Daily calorie target</dt><dd id="target"></dd><dd class="result-detail" id="target-note"></dd></div>
+            <div><dt>Calories to maintain your weight</dt><dd id="maintenance"></dd><dd class="result-detail">About how many calories your body uses on the day you described, including movement and exercise.</dd></div>
+            <div><dt>Rest-day calories</dt><dd id="rest-calories"></dd><dd class="result-detail" id="rest-note"></dd></div>
+            <div><dt>Calories at complete rest (BMR)</dt><dd id="bmr"></dd><dd class="result-detail">What your body uses to keep you alive at complete rest, including breathing and keeping your heart beating.</dd></div>
           </dl>
-          <p id="tier-explanation" class="fitness-note"></p>
+          <details class="measurement-help result-composition">
+            <summary>Body composition used</summary>
+            <dl>
+              <div><dt>Body fat used in the estimate</dt><dd id="fat-used"></dd><dd class="result-detail">The estimated share of your weight that comes from body fat.</dd></div>
+              <div><dt>Weight without body fat</dt><dd id="lean"></dd><dd class="result-detail">The rest of your weight, including muscle, bone, organs, and water.</dd></div>
+            </dl>
+          </details>
+          <p class="fitness-note" id="estimate-note">These numbers are estimates. Your actual calorie needs can vary.</p>
         </div>
         <p class="fitness-note" id="bmr-method">Uses <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12425712/">Katch–McArdle</a> and the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10453806/">Jackson–Pollock three-site method</a> for caliper inputs. Your measurements stay in this page.</p>
       </section>
     </div>
-    <dialog class="body-fat-guide" id="body-fat-guide" aria-labelledby="body-fat-guide-title" aria-describedby="body-fat-guide-note">
-      <div class="body-fat-guide-header">
-        <h2 id="body-fat-guide-title">Body-fat guide</h2>
-        <form method="dialog"><button type="submit" autofocus>Close</button></form>
-      </div>
-      <div class="body-fat-guide-content">
-        <p class="fitness-note" id="body-fat-guide-note">AI-generated photo examples for rough comparison. The same body-fat percentage can look different from person to person.</p>
-        <div class="body-fat-gallery">
-          <figure>
-            <figcaption><span>Men</span><a href="body-fat-guide.webp?v=2" target="_blank" rel="noopener" aria-label="Full size men's guide">Full size ↗</a></figcaption>
-            <img src="body-fat-guide.webp?v=2" width="1536" height="1024" loading="lazy" decoding="async" alt="Six adult male body-fat examples, cropped below the neck. Top row: 10–14%, 15–19%, 20–24%. Bottom row: 25–34%, 35–44%, 45% or higher.">
-          </figure>
-          <figure>
-            <figcaption><span>Women</span><a href="body-fat-guide-women.webp" target="_blank" rel="noopener" aria-label="Full size women's guide">Full size ↗</a></figcaption>
-            <img src="body-fat-guide-women.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Six adult female body-fat examples, cropped below the neck. Top row: 15–19%, 20–24%, 25–29%. Bottom row: 30–39%, 40–49%, 50% or higher.">
-          </figure>
-        </div>
-      </div>
-    </dialog>
     <section class="fitness-panel oll-updates" data-updates="bmr"></section>
   </main>
 </body>

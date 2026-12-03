@@ -1,4 +1,4 @@
-const cacheName = "oll-tools-v24";
+const cacheName = "oll-tools-v25";
 const assets = [
   "index.html", "workout.html", "bmr.html", "workout.js", "bmr.js", "workout.css",
   "install.js", "app.webmanifest", "icon-192.png", "icon-512.png", "body-fat-guide.webp", "body-fat-guide-women.webp",

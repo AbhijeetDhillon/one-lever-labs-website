@@ -64,7 +64,7 @@
 .bmr-page { background: #fff; }
 .bmr-page .fitness-main { max-width: 1000px; }
 .bmr-intro { padding: 16px 0 12px; }
-.bmr-intro h1 { font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.02; }
+.bmr-intro h1 { font-size: clamp(2.6rem, 6vw, 4.25rem); line-height: 1.08; }
 .bmr-intro .lede { max-width: 520px; line-height: 1.55; }
 .bmr-page .calculator-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: start; gap: clamp(14px, 3vw, 26px); }
 .bmr-page .calculator-grid > section { margin: 0; }
@@ -75,8 +75,6 @@
 .bmr-page .primary:hover { background: #923505; }
 .calc-divider { border-top: 1px solid #e7e5e2; margin-block: 3px; }
 .calc-form h3 { margin: 0; }
-.calc-toggles { display: flex; flex-wrap: wrap; gap: 10px 18px; padding-block: 4px; }
-.calc-toggles input { accent-color: #b54108; }
 .workout-email { background: #fff8f1; }
 .workout-email form { max-width: 540px; }
 .workout-email .email-actions { justify-content: start; margin: 0; }
@@ -103,12 +101,11 @@
 .bmr-page .activity-option:hover { background: #faf8f6; }
 .bmr-page .activity-option:has(:checked) { border-color: #b54108; background: #fff1e7; }
 .bmr-page .activity-option input { min-height: auto; margin: 4px 0 0; accent-color: #b54108; }
-.activity-title { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
-.activity-title > span { color: #635a53; font-variant-numeric: tabular-nums; }
 .activity-description { display: block; color: #454347; line-height: 1.45; margin-top: 5px; }
-.result-preview ul { padding-left: 1.25rem; color: #454347; line-height: 1.55; }
-.result-preview li + li { margin-top: 8px; }
-@media (min-width: 800px) { .bmr-page .calc-result { position: sticky; top: 20px; } }
+.result-preview p { color: #454347; line-height: 1.55; }
+@media (min-width: 800px) and (min-height: 760px) {
+  .bmr-page .calc-result:has(#result[hidden]) { position: sticky; top: 20px; }
+}
 .fitness [hidden] { display: none; }
 .weekly-plan { gap: 8px; }
 .plan-day { min-width: 0; border: 1px solid #e7e5e2; border-radius: 14px; }
@@ -158,39 +155,21 @@
 .measurement-help p, .measurement-help ol { margin: 8px 0 0; }
 .measurement-help ol { padding-left: 1.4rem; }
 .measurement-help a { text-decoration: underline; }
-#open-body-fat-guide { justify-self: start; }
-.body-fat-guide {
-  width: min(1080px, calc(100% - 24px));
-  max-width: none;
-  max-height: calc(100dvh - 24px);
-  padding: 0;
-  border: 1px solid #e7e5e2;
-  border-radius: 18px;
-  background: white;
-  color: inherit;
-  overscroll-behavior: contain;
-}
-.body-fat-guide::backdrop { background: #171411a6; }
-.body-fat-guide-header {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px clamp(12px, 3vw, 24px);
-  border-bottom: 1px solid #e7e5e2;
-  background: white;
-}
-.fitness .body-fat-guide-header h2 { margin: 0; }
-.body-fat-guide-content { padding: clamp(12px, 3vw, 24px); }
-.body-fat-guide-content > p { margin: 0 0 8px; }
-.body-fat-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px; }
-.body-fat-guide figure { margin: 0; }
-.body-fat-guide figcaption { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 650; }
-.body-fat-guide img { display: block; width: 100%; height: auto; border: 1px solid #e7e5e2; border-radius: 10px; }
-.body-fat-guide a { display: inline-flex; min-height: 44px; align-items: center; color: #923505; font-size: .875rem; text-decoration: underline; }
+.visual-estimate figure { margin: 0; }
+.visual-estimate img { display: block; width: 100%; height: auto; border: 1px solid #e7e5e2; border-radius: 12px; }
+.visual-estimate figcaption { margin-top: 7px; color: #57575b; font-size: .875rem; line-height: 1.5; }
+.visual-estimate figcaption a { color: #923505; text-decoration: underline; white-space: nowrap; }
+.day-settings { display: grid; gap: 14px; min-width: 0; }
+.calc-form .day-settings h3 { font-size: 1.25rem; }
+.day-settings .activity-picker legend { font-size: 1rem; margin-bottom: 4px; }
+.calc-form .bmr-goal .plan-options { max-width: 365px; }
+.bmr-goal .plan-options span { padding-inline: 8px; text-align: center; }
+.bmr-page .calc-result dt { color: #3e3c41; font-weight: 650; }
+.bmr-page .calc-result dd.result-detail { color: #57575b; font-size: .925rem; font-weight: 400; line-height: 1.45; margin: 5px 0 0; }
+.bmr-page .calc-result .target dt, .bmr-page .calc-result .target dd.result-detail { color: inherit; }
+.result-composition { margin-top: 12px; background: #fff; border: 1px solid #dedee2; }
+.result-composition[open] dl { margin-top: 10px; }
+.result-composition[open] dl > div:last-child { padding-bottom: 0; border-bottom: 0; }
 .body-fat-preview { display: grid; gap: 4px; border-radius: 10px; padding: 12px; background: #fff1e7; color: #872e0b; }
 .body-fat-preview output { font-weight: 650; }
 .workout-education { padding: 18px; border-radius: 14px; background: #fff8f1; line-height: 1.55; }
