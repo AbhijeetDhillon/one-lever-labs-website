@@ -1,0 +1,533 @@
+.portfolio-hero, .game-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.75rem);
+  padding-block: clamp(2.45rem, 3.8vw, 4rem) clamp(2.35rem, 3.35vw, 3.4rem);
+}
+
+.hero-copy h1 {
+  font-size: clamp(3.25rem, 6.25vw, 6rem);
+  font-weight: 780;
+  line-height: 0.98;
+}
+
+.hero-intro {
+  max-width: 32ch;
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
+}
+
+.hero-link {
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+.arrow-down {
+  width: 0.47rem;
+  height: 0.47rem;
+  margin-block-start: -0.2rem;
+  border: solid currentColor;
+  border-width: 0 0.125rem 0.125rem 0;
+  rotate: 45deg;
+}
+
+.spotlight {
+  min-width: 0;
+}
+
+.spotlight-stage {
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0.85rem 2rem color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.spotlight-header {
+  display: flex;
+  min-height: 3.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem clamp(0.875rem, 2.4vw, 1.5rem);
+}
+
+.spotlight-header h2 {
+  color: var(--accent-text);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.spotlight-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.spotlight-controls button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--control-border);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.spotlight-controls button:hover {
+  border-color: var(--accent-text);
+  background: var(--surface-hover);
+}
+
+.spotlight-controls span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentColor;
+  border-width: 0.125rem 0.125rem 0 0;
+  rotate: 45deg;
+  translate: -0.08rem;
+}
+
+.spotlight-controls [data-step="-1"] span {
+  rotate: -135deg;
+  translate: 0.08rem;
+}
+
+.spotlight-scene {
+  --spotlight-glow: color-mix(in srgb, var(--orange) 58%, var(--spotlight-light));
+  position: relative;
+  display: grid;
+  min-height: clamp(12.5rem, 19.2vw, 15.85rem);
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--accent-surface);
+  background-image:
+    radial-gradient(ellipse at 50% 57%, color-mix(in srgb, var(--spotlight-glow) 14%, var(--paper)), transparent 58%),
+    linear-gradient(145deg, var(--surface-hover), var(--accent-surface));
+  color: var(--scene-ink);
+  font-size: clamp(0.72rem, 1.15vw, 0.95rem);
+}
+
+[data-spotlight-scene] {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.spotlight-scene::before, .spotlight-scene::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+
+.spotlight-scene::before {
+  inset: 0;
+  background-image: linear-gradient(var(--control-border) 1px, transparent 1px), linear-gradient(90deg, var(--control-border) 1px, transparent 1px);
+  background-position: center;
+  background-size: 1.875rem 1.875rem;
+  mask-image: radial-gradient(ellipse at center, #000 8%, transparent 72%);
+  opacity: 0.16;
+}
+
+.spotlight-scene::after {
+  inset: auto 15% 3%;
+  height: 27%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--spotlight-glow) 42%, transparent), transparent 63%);
+  filter: blur(0.45rem);
+}
+
+.spotlight-beam, .spotlight-lamp {
+  position: absolute;
+  pointer-events: none;
+}
+
+.spotlight-beam {
+  inset: 0.85rem 8% 12%;
+  filter: blur(0.6rem);
+}
+
+.spotlight-beam::before {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, var(--paper), color-mix(in srgb, var(--paper) 92%, var(--spotlight-glow)) 52%, transparent);
+  content: "";
+}
+
+.spotlight-lamp {
+  z-index: 1;
+  inset: 0.85rem auto auto;
+  width: 2.9rem;
+  height: 0.16rem;
+  border-radius: 1rem;
+  background: var(--accent-text);
+  box-shadow: 0 0.22rem 0.8rem 0.12rem color-mix(in srgb, var(--spotlight-glow) 54%, transparent);
+}
+
+.spotlight-visual {
+  z-index: 2;
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  padding-block: 1rem 0;
+  pointer-events: none;
+}
+
+.spotlight-visual > * {
+  filter: drop-shadow(0 0.7rem 1.15rem color-mix(in srgb, var(--ink) 19%, transparent));
+}
+
+.spotlight-visual .product-icon {
+  outline: 1px solid var(--line);
+}
+
+.spotlight-caption {
+  display: grid;
+  min-block-size: 7.85rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  padding: 1rem clamp(1rem, 2.4vw, 1.5rem) 1.125rem;
+}
+
+.spotlight-caption h3 {
+  font-size: clamp(1.75rem, 3.1vw, 2.45rem);
+  overflow-wrap: anywhere;
+}
+
+.spotlight-caption p {
+  max-width: 39ch;
+  margin-top: 0.45rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.spotlight-link {
+  justify-self: start;
+}
+
+.spotlight-picker {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.2rem;
+  padding: 0.2rem clamp(0.4rem, 1.4vw, 1rem);
+  border-block: 1px solid var(--line);
+  background: var(--surface-subtle);
+}
+
+.spotlight-picker button {
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.15rem;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.spotlight-picker button:hover {
+  background: var(--surface-hover);
+}
+
+.spotlight-picker [aria-pressed="true"],
+.spotlight-picker [aria-pressed="true"]:hover {
+  border-color: var(--accent-border);
+  background: var(--paper);
+  color: var(--accent-text);
+  text-decoration: underline 0.13em;
+  text-underline-offset: 0.28em;
+}
+
+.spotlight-picker button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -0.35rem;
+}
+
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.products {
+  padding-block: clamp(1.75rem, 3.1vw, 3rem) clamp(3.5rem, 6vw, 5.75rem);
+  border-top: 1px solid var(--line);
+}
+
+.products h2 {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(2.75rem, 5.2vw, 4.375rem);
+}
+
+.portfolio-group + .portfolio-group {
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+}
+
+.portfolio-group h3 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(1.4rem, 2.6vw, 1.875rem);
+}
+
+.portfolio-group-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portfolio-card {
+  display: grid;
+  grid-template-columns: clamp(5rem, 10vw, 8.5rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.75rem, 2vw, 1.4rem);
+  padding: clamp(0.65rem, 1.4vw, 1rem);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  background: var(--paper);
+}
+
+.portfolio-card:target {
+  border-color: var(--control-border);
+}
+
+.portfolio-art {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0.7rem;
+  background: var(--scene-light);
+  color: var(--scene-ink);
+  font-size: clamp(0.31rem, 0.59vw, 0.54rem);
+}
+
+.portfolio-copy {
+  padding-block: 0.2rem 0;
+}
+
+.portfolio-kind {
+  margin-bottom: 0.3rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.portfolio-copy h4 {
+  font-size: clamp(1.55rem, 3vw, 2.125rem);
+  overflow-wrap: anywhere;
+}
+
+.portfolio-copy > [data-product-description] {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.portfolio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-top: 0.25rem;
+}
+
+.portfolio-links a {
+  display: inline-block;
+  min-height: 2.75rem;
+  align-content: center;
+  color: var(--accent-text);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.portfolio-links a:hover {
+  text-decoration-thickness: 0.125em;
+}
+
+.game-back {
+  margin-top: 1rem;
+}
+
+.game-hero {
+  padding-top: clamp(1rem, 3vw, 2.75rem);
+}
+
+.game-scene {
+  min-height: clamp(16rem, 30vw, 25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  font-size: clamp(0.95rem, 2.1vw, 1.65rem);
+}
+
+.game-links {
+  justify-content: flex-start;
+}
+
+.game-overview {
+  padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+}
+
+.game-overview h2 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.game-overview p {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 56rem) {
+  .portfolio-hero, .game-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(3.25rem, 9vw, 5.3rem);
+  }
+
+  .hero-intro {
+    margin-inline: auto;
+  }
+
+  .spotlight-scene {
+    font-size: 0.85rem;
+  }
+
+  .game-scene {
+    font-size: 1rem;
+  }
+
+  .game-links {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 44rem) {
+  .portfolio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portfolio-art {
+    font-size: 0.36rem;
+  }
+}
+
+@media (max-width: 37rem) {
+  .portfolio-hero {
+    gap: 1.125rem;
+    padding-block: 1.4rem 2rem;
+  }
+
+  .hero-copy {
+    text-align: left;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.65rem, 10.25vw + 0.4rem, 4.5rem);
+  }
+
+  .hero-copy .eyebrow {
+    margin-bottom: 0.55rem;
+  }
+
+  .hero-intro {
+    margin: 0.75rem 0 0;
+  }
+
+  .hero-link {
+    margin-top: 0.85rem;
+  }
+
+  .spotlight-header {
+    min-height: 3.375rem;
+    padding-block: 0.25rem;
+  }
+
+  .spotlight-scene {
+    min-height: 10.25rem;
+    font-size: 0.66rem;
+  }
+
+  .spotlight-caption {
+    min-block-size: 9.35rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    padding-block: 0.85rem;
+  }
+
+  .spotlight-picker {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .game-scene {
+    min-height: 15rem;
+    font-size: 0.85rem;
+  }
+
+  .game-links {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 22rem) {
+  .portfolio-card {
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+  }
+
+  .portfolio-art {
+    font-size: 0.275rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spotlight-scene[data-direction] .spotlight-visual > * {
+    animation: spotlight-arrive 230ms ease-out both;
+    --spotlight-entry: 1.3rem;
+  }
+
+  .spotlight-scene[data-direction="previous"] .spotlight-visual > * {
+    --spotlight-entry: -1.3rem;
+  }
+
+  @keyframes spotlight-arrive {
+    from {
+      opacity: 0.35;
+      translate: var(--spotlight-entry);
+    }
+  }
+}

@@ -3,21 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f9f7f3">
   <meta name="description" content="How to request deletion of your Ferna account and what happens to your information.">
   <title>Ferna Account and Data Deletion — One Lever Labs LLC</title>
-  <link rel="icon" href="oll-lever-icon.png?v=2" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="privacy.css">
-  <link rel="stylesheet" href="deletion.css">
+  <link rel="icon" href="oll-lever-icon.png?v=3" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="site.css?v=9">
+  <script defer src="script.js?v=4"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header wrap">
-    <a class="brand" href="index.html" aria-label="One Lever Labs home"><span class="logo-symbol"><img src="logo.png" alt="" width="1254" height="1254"></span><span>One Lever Labs</span></a>
-    <span class="privacy-header-label">Ferna</span>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="site-wrap masthead-inner">
+      <a class="site-brand" href="index.html">
+        <img class="brand-mark" src="logo.png?v=3" alt="" width="670" height="484">
+        <span class="brand-name">One Lever <small>Labs</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="index.html#products">Products</a>
+        <div class="tools-nav">
+          <a href="tools/index.html">Tools</a>
+          <details class="tools-disclosure">
+            <summary aria-label="Tools shortcuts"><span aria-hidden="true"></span></summary>
+            <div class="tools-menu">
+              <a href="tools/workout.html">Workout Plan</a>
+              <a href="tools/bmr.html">BMR &amp; Daily Calories</a>
+            </div>
+          </details>
+        </div>
+        <a href="index.html#about">Studio</a>
+        <a class="site-button button-outline header-contact" href="index.html#contact">Contact</a>
+      </nav>
+    </div>
   </header>
-  <main id="main" class="policy">
+  <main class="site-wrap privacy-policy" id="main" tabindex="-1">
     <p class="eyebrow">FERNA ACCOUNT SUPPORT</p>
     <h1>Account and data deletion</h1>
     <p class="deletion-lead">You can request deletion of your Ferna sign-in account by email, even if you no longer have access to the app.</p>
@@ -25,7 +43,7 @@
     <h2>Request deletion of your Ferna account</h2>
     <p>Ferna does not currently provide an account-deletion control in the app. You can request deletion at any time using the email steps below.</p>
     <ol class="request-steps">
-      <li>Email <a href="mailto:abhijeet@oneleverlabs.com?subject=Ferna%20account%20deletion&amp;body=Please%20delete%20my%20Ferna%20account.%0A%0AAccount%20email%3A%20">abhijeet@oneleverlabs.com</a> from the email address associated with your Ferna account.</li>
+      <li><a href="mailto:abhijeet@oneleverlabs.com?subject=Ferna%20account%20deletion&amp;body=Please%20delete%20my%20Ferna%20account.%0A%0AAccount%20email%3A%20">Email a deletion request</a> from the email address associated with your Ferna account.</li>
       <li>Use the subject line <strong>Ferna account deletion</strong>.</li>
       <li>We’ll verify that the request is from the account holder. After verification, we’ll delete the Ferna sign-in account and review any account-linked service records for deletion where applicable.</li>
     </ol>
@@ -40,8 +58,21 @@
     <p>If you enabled optional analytics, analytics information is handled under Firebase’s retention controls and policies. We’ll review account-linked records in services we operate as part of a verified request. Some records held by service providers may remain under their own retention policies.</p>
 
     <h2>Need help?</h2>
-    <p>Contact <a href="mailto:abhijeet@oneleverlabs.com">abhijeet@oneleverlabs.com</a>. Please include “Ferna account deletion” in the subject. See our <a href="ferna-privacy.html">Ferna Privacy Policy</a> for more details about information handling.</p>
+    <p><a href="mailto:abhijeet@oneleverlabs.com">Email One Lever Labs</a>. Please include “Ferna account deletion” in the subject. See our <a href="ferna-privacy.html">Ferna Privacy Policy</a> for more details about information handling.</p>
   </main>
-  <footer class="wrap"><span class="footer-brand">One Lever Labs LLC</span><span>New Jersey, United States</span></footer>
+  <footer class="site-footer">
+    <div class="site-wrap footer-inner">
+      <div class="footer-brand">
+        <a href="index.html">One Lever Labs LLC</a>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="ferna-support.html">Ferna support</a>
+        <a href="zonedin-web-extension-privacy.html">ZonedIn privacy</a>
+        <a href="mini-grid-privacy.html">MiniGrid privacy</a>
+        <a href="appniva.html">Appniva guide</a>
+      </nav>
+      <p>© <span data-year>2026</span> One Lever Labs LLC</p>
+    </div>
+  </footer>
 </body>
 </html>

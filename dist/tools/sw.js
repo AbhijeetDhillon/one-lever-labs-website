@@ -1,9 +1,9 @@
-const cacheName = "oll-tools-v26";
+const cacheName = "oll-tools-v30";
 const guideImages = ["body-fat-guide.webp", "body-fat-guide-women.webp"];
 const assets = [
   "index.html", "workout.html", "bmr.html", "workout.js", "bmr.js", "workout.css",
   "install.js", "app.webmanifest", "icon-192.png", "icon-512.png", ...guideImages,
-  "../favicon.svg", "../oll-lever-icon.png", "../favicon.ico", "../logo.png", "../styles.css", "../oll-config.js", "../oll-services.js",
+  "../favicon.svg", "../oll-lever-icon.png", "../favicon.ico", "../logo.png", "../oll-config.js", "../oll-services.js",
   "../site.css", "../script.js", "../fonts/bricolage-grotesque.woff2"
 ];
 const urls = new Set(assets.map((asset) => new URL(asset, self.registration.scope).href));

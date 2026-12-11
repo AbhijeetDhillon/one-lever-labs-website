@@ -3,20 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f9f7f3">
   <meta name="description" content="Get help with Ferna, ask a question, or report a problem. We aim to respond within 2 business days.">
   <title>Ferna Support — One Lever Labs LLC</title>
-  <link rel="icon" href="oll-lever-icon.png?v=2" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="privacy.css">
+  <link rel="icon" href="oll-lever-icon.png?v=3" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="site.css?v=9">
+  <script defer src="script.js?v=4"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header wrap">
-    <a class="brand" href="index.html" aria-label="One Lever Labs home"><span class="logo-symbol"><img src="logo.png" alt="" width="1254" height="1254"></span><span>One Lever Labs</span></a>
-    <span class="privacy-header-label">Ferna</span>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="site-wrap masthead-inner">
+      <a class="site-brand" href="index.html">
+        <img class="brand-mark" src="logo.png?v=3" alt="" width="670" height="484">
+        <span class="brand-name">One Lever <small>Labs</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="index.html#products">Products</a>
+        <div class="tools-nav">
+          <a href="tools/index.html">Tools</a>
+          <details class="tools-disclosure">
+            <summary aria-label="Tools shortcuts"><span aria-hidden="true"></span></summary>
+            <div class="tools-menu">
+              <a href="tools/workout.html">Workout Plan</a>
+              <a href="tools/bmr.html">BMR &amp; Daily Calories</a>
+            </div>
+          </details>
+        </div>
+        <a href="index.html#about">Studio</a>
+        <a class="site-button button-outline header-contact" href="index.html#contact">Contact</a>
+      </nav>
+    </div>
   </header>
-  <main id="main" class="policy">
+  <main class="site-wrap privacy-policy" id="main" tabindex="-1">
     <p class="eyebrow">FERNA</p>
     <h1>Support</h1>
     <p>Need help with the app? We’re here to help.</p>
@@ -25,6 +44,19 @@
     <h2>Privacy</h2>
     <p>For information about how the app handles your data, see our <a href="ferna-privacy.html">Privacy Policy</a>.</p>
   </main>
-  <footer class="wrap"><span class="footer-brand">One Lever Labs LLC</span><span>New Jersey, United States</span></footer>
+  <footer class="site-footer">
+    <div class="site-wrap footer-inner">
+      <div class="footer-brand">
+        <a href="index.html">One Lever Labs LLC</a>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="ferna-support.html">Ferna support</a>
+        <a href="zonedin-web-extension-privacy.html">ZonedIn privacy</a>
+        <a href="mini-grid-privacy.html">MiniGrid privacy</a>
+        <a href="appniva.html">Appniva guide</a>
+      </nav>
+      <p>© <span data-year>2026</span> One Lever Labs LLC</p>
+    </div>
+  </footer>
 </body>
 </html>

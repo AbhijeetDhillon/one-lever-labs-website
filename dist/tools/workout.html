@@ -5,25 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore a seven-day training plan with gym and home exercises, and request a free workout tracker.">
   <title>Weekly Workout Plan | One Lever Labs</title>
-  <link rel="icon" href="../oll-lever-icon.png?v=2" type="image/png" sizes="64x64">
-  <link rel="manifest" href="app.webmanifest">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="theme-color" content="#f7f7f5">
+  <link rel="icon" href="../oll-lever-icon.png?v=3" type="image/png" sizes="64x64">
+  <link rel="manifest" href="app.webmanifest?v=3">
+  <link rel="apple-touch-icon" href="icon-192.png?v=2">
+  <meta name="theme-color" content="#f9f7f3">
   <script defer src="install.js"></script>
-  <link rel="stylesheet" href="../styles.css?v=5">
-  <link rel="stylesheet" href="workout.css?v=13">
+  <link rel="stylesheet" href="../site.css?v=9">
+  <link rel="stylesheet" href="workout.css?v=16">
   <script defer src="../oll-config.js?v=12"></script>
   <script defer src="workout.js?v=17"></script>
+  <script defer src="../script.js?v=4"></script>
 </head>
 <body class="fitness workout-page">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="fitness-header"><div class="wrap"><a href="index.html" class="brand">OLL Tools</a><div class="tool-links"><a href="bmr.html">BMR</a></div></div></header>
-  <main class="wrap fitness-main" id="main">
-    <h1>Weekly Workout Plan</h1>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="site-wrap masthead-inner">
+      <a class="site-brand" href="../index.html">
+        <img class="brand-mark" src="../logo.png?v=3" alt="" width="670" height="484">
+        <span class="brand-name">One Lever <small>Labs</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="../index.html#products">Products</a>
+        <div class="tools-nav">
+          <a href="index.html">Tools</a>
+          <details class="tools-disclosure">
+            <summary aria-label="Tools shortcuts"><span aria-hidden="true"></span></summary>
+            <div class="tools-menu">
+              <a href="workout.html" aria-current="page">Workout Plan</a>
+              <a href="bmr.html">BMR &amp; Daily Calories</a>
+            </div>
+          </details>
+        </div>
+        <a href="../index.html#about">Studio</a>
+        <a class="site-button button-outline header-contact" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="site-wrap fitness-main" id="main" tabindex="-1">
+    <nav class="tool-shortcuts" aria-label="Related tools">
+      <a class="site-text-link" href="index.html">All tools</a>
+      <a class="site-text-link" href="bmr.html">BMR &amp; Daily Calories</a>
+    </nav>
+    <h1>Weekly <em>Workout Plan</em></h1>
     <p class="lede">Six training days and one rest day, adapted from Andrew Huberman&rsquo;s <a href="https://www.hubermanlab.com/protocols-book"><cite>Protocols</cite></a>. I highly recommend the book for the full exercise protocol.</p>
     <section class="workout-workbook-offer" aria-labelledby="free-workbook-title">
       <div><h2 id="free-workbook-title">Free 12-week workout workbook</h2><p>Track sets, reps, and exercise swaps in the Gym or Home workbook.</p></div>
-      <a class="button" href="#get-tracker">Get the workbook</a>
+      <a class="site-button" href="#get-tracker">Get the workbook</a>
     </section>
     <div class="workout-education">
       <p><strong>For educational use.</strong> Poor technique or progressing too quickly can cause injury. Get help with unfamiliar lifts and adjust the intensity to your ability.</p>
@@ -75,11 +102,25 @@
           </div>
         </fieldset>
         <label>Your email <input type="email" name="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>
-        <button class="primary" type="submit" id="request-tracker" disabled>Email me the Gym workbook</button>
+        <button class="site-button" type="submit" id="request-tracker" disabled>Email me the Gym workbook</button>
         <p class="fitness-note" id="tracker-status" role="status">Workbook requests are unavailable right now.</p>
-        <a class="button workbook-download" id="workbook-download" hidden download>Download workbook (.xlsx)</a>
+        <a class="site-button workbook-download" id="workbook-download" hidden download>Download workbook (.xlsx)</a>
       </form>
     </section>
   </main>
+  <footer class="site-footer">
+    <div class="site-wrap footer-inner">
+      <div class="footer-brand">
+        <a href="../index.html">One Lever Labs LLC</a>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="../ferna-support.html">Ferna support</a>
+        <a href="../zonedin-web-extension-privacy.html">ZonedIn privacy</a>
+        <a href="../mini-grid-privacy.html">MiniGrid privacy</a>
+        <a href="../appniva.html">Appniva guide</a>
+      </nav>
+      <p>© <span data-year>2026</span> One Lever Labs LLC</p>
+    </div>
+  </footer>
 </body>
 </html>

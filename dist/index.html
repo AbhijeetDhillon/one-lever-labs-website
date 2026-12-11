@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f7f3">
-  <meta name="description" content="One Lever Labs is an independent software studio building useful apps, web tools, and games. Explore Ferna, ZonedIn, and the OLL Workout Plan.">
+  <meta name="description" content="Explore the apps, games, and web tools built by One Lever Labs, including MiniGrid, Ferna, ZonedIn, and the OLL Workout Plan.">
   <title>One Lever Labs — Small ideas. Big impact.</title>
-  <link rel="icon" href="oll-lever-icon.png?v=2" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="site.css?v=5">
-  <script defer src="script.js?v=3"></script>
+  <link rel="icon" href="oll-lever-icon.png?v=3" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="site.css?v=9">
+  <link rel="stylesheet" href="portfolio.css?v=2">
+  <script defer src="script.js?v=4"></script>
   <script defer src="oll-config.js?v=6"></script>
   <script defer src="oll-services.js?v=2"></script>
 </head>
@@ -17,7 +18,7 @@
   <header class="masthead">
     <div class="site-wrap masthead-inner">
       <a class="site-brand" href="index.html">
-        <span class="brand-mark"><img src="logo.png?v=2" alt="" width="515" height="509"></span>
+        <img class="brand-mark" src="logo.png?v=3" alt="" width="670" height="484">
         <span class="brand-name">One Lever <small>Labs</small></span>
       </a>
       <nav class="primary-nav" aria-label="Main navigation">
@@ -33,143 +34,166 @@
           </details>
         </div>
         <a href="#about">Studio</a>
-        <a href="appniva.html">Appniva</a>
-        <a class="site-button button-outline header-contact" href="#contact">Say hello</a>
+        <a class="site-button button-outline header-contact" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="site-wrap hero" aria-labelledby="hero-title">
+    <div class="site-wrap portfolio-hero">
       <div class="hero-copy">
+        <p class="eyebrow">Independent software studio</p>
         <h1 id="hero-title">Small ideas.<br><em>Big impact.</em></h1>
-        <p class="hero-intro">Everyday apps, web tools, and games.</p>
-        <div class="hero-actions">
-          <a class="site-button" href="#products">Explore products</a>
-        </div>
+        <p class="hero-intro">Build a power grid, identify a plant, or plan your next workout.</p>
+        <a class="site-button hero-link" href="#products">Explore products <span class="arrow-down" aria-hidden="true"></span></a>
       </div>
 
-      <div class="brand-panel" aria-hidden="true">
-        <div class="hero-mark">
-          <img src="brand-variations.webp" alt="" width="1152" height="768" fetchpriority="high">
+      <section class="spotlight" data-spotlight aria-labelledby="spotlight-title" aria-roledescription="carousel">
+        <div class="spotlight-stage">
+          <div class="spotlight-header">
+            <h2 id="spotlight-title">Spotlight</h2>
+            <div class="spotlight-controls" data-spotlight-controls hidden>
+              <button type="button" data-step="-1" aria-label="Previous product" aria-controls="spotlight-slide"><span aria-hidden="true"></span></button>
+              <button type="button" data-step="1" aria-label="Next product" aria-controls="spotlight-slide"><span aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div class="spotlight-scene product-minigrid" data-spotlight-scene aria-hidden="true">
+            <span class="spotlight-beam"></span>
+            <span class="spotlight-lamp"></span>
+            <div class="spotlight-visual">
+              <div class="product-icon">
+                <img src="minigrid-icon.png" alt="" width="512" height="512" fetchpriority="high">
+              </div>
+            </div>
+          </div>
+          <div class="spotlight-picker" data-spotlight-picker role="group" aria-label="Choose a product" hidden></div>
+          <div class="spotlight-caption" id="spotlight-slide" role="group" aria-roledescription="slide" aria-labelledby="spotlight-name">
+            <div>
+              <h3 id="spotlight-name">MiniGrid</h3>
+              <p data-spotlight-caption>Lay cables and build power plants to keep ten cities lit through the evening rush.</p>
+            </div>
+            <a class="site-button spotlight-link" data-spotlight-action href="minigrid.html">Explore MiniGrid</a>
+          </div>
         </div>
-      </div>
-    </section>
+        <p class="screen-reader-text" role="status" data-spotlight-status></p>
+      </section>
+    </div>
 
     <section class="site-wrap products" id="products" aria-labelledby="products-title" tabindex="-1">
-      <div class="section-heading">
-        <h2 id="products-title">Apps &amp; tools</h2>
-        <a class="site-text-link" href="tools/index.html" data-event="tools_nav_click">Browse web tools</a>
+      <h2 id="products-title">Products</h2>
+
+      <div class="portfolio-group">
+        <h3>Apps &amp; games</h3>
+        <ul class="portfolio-grid" role="list">
+          <li class="portfolio-card product-minigrid" id="minigrid" data-spotlight-product="MiniGrid">
+            <div class="portfolio-art" aria-hidden="true">
+              <div class="product-icon">
+                <img src="minigrid-icon.png" alt="" width="512" height="512" loading="lazy">
+              </div>
+            </div>
+            <div class="portfolio-copy">
+              <p class="portfolio-kind">Strategy game · iOS &amp; Android</p>
+              <h4 data-product-name>MiniGrid</h4>
+              <p data-product-description>Lay cables and build power plants to keep ten cities lit through the evening rush.</p>
+              <div class="portfolio-links">
+                <a data-product-action href="minigrid.html">Explore MiniGrid</a>
+                <a href="https://apps.apple.com/us/app/minigrid-power-the-city/id6840115220" aria-label="Get MiniGrid on the App Store">App Store</a>
+                <a href="https://play.google.com/store/apps/details?id=com.oneleverlabs.minigrid&amp;hl=en_US" aria-label="Get MiniGrid on Google Play">Google Play</a>
+              </div>
+            </div>
+          </li>
+          <li class="portfolio-card product-ferna" id="ferna" data-spotlight-product="Ferna">
+            <div class="portfolio-art" aria-hidden="true">
+              <div class="product-icon">
+                <img src="ferna-logo.webp" alt="" width="512" height="512" loading="lazy">
+              </div>
+            </div>
+            <div class="portfolio-copy">
+              <p class="portfolio-kind">Plant identification · Android</p>
+              <h4 data-product-name>Ferna</h4>
+              <p data-product-description>Identify plants and care for your garden.</p>
+              <div class="portfolio-links">
+                <a data-product-action data-event="ferna_store_click" href="https://play.google.com/store/apps/details?id=com.oneleverlabs.ferna" aria-label="Get Ferna on Google Play">Google Play</a>
+                <a href="ferna-support.html" aria-label="Ferna support">Support</a>
+              </div>
+            </div>
+          </li>
+          <li class="portfolio-card product-zonedin" id="zonedin" data-spotlight-product="ZonedIn">
+            <div class="portfolio-art" aria-hidden="true">
+              <div class="focus-dial"><span></span></div>
+            </div>
+            <div class="portfolio-copy">
+              <p class="portfolio-kind">Focus timer · Chrome extension</p>
+              <h4 data-product-name>ZonedIn</h4>
+              <p data-product-description>Time your focus, track tasks, and block distractions.</p>
+              <div class="portfolio-links">
+                <a data-product-action data-event="zonedin_store_click" href="https://chromewebstore.google.com/detail/zonedin/pcmlpogpbohchepdofenikiedbhgnaof" aria-label="Add ZonedIn to Chrome">Add to Chrome</a>
+              </div>
+            </div>
+          </li>
+          <li class="portfolio-card product-appniva" id="appniva" data-spotlight-product="Appniva">
+            <div class="portfolio-art" aria-hidden="true">
+              <div class="app-preview"><span></span></div>
+            </div>
+            <div class="portfolio-copy">
+              <p class="portfolio-kind">Web app · Friends alpha</p>
+              <h4 data-product-name>Appniva</h4>
+              <p data-product-description>Turn an idea or checklist into a web app.</p>
+              <div class="portfolio-links">
+                <a data-product-action href="appniva.html">Read the Appniva guide</a>
+              </div>
+            </div>
+          </li>
+        </ul>
       </div>
 
-      <div class="product-explorer" data-product-explorer>
-        <div class="product-picker" aria-label="Product categories" hidden>
-          <button class="product-tab" type="button" id="apps-tab" aria-controls="apps-panel">Apps</button>
-          <button class="product-tab" type="button" id="extension-tab" aria-controls="extension-panel">Web extension</button>
-          <button class="product-tab" type="button" id="tools-tab" aria-controls="tools-panel">Tools</button>
+      <div class="portfolio-group">
+        <div class="portfolio-group-heading">
+          <h3>Web tools</h3>
+          <a class="site-text-link" href="tools/index.html" data-event="tools_nav_click">Browse tools</a>
         </div>
-
-        <div class="product-panels">
-          <section class="product-category" id="apps-panel" aria-labelledby="apps-heading">
-            <h3 class="product-category-heading" id="apps-heading">Apps</h3>
-            <ul class="product-list" role="list">
-              <li class="product-panel product-ferna">
-                <div class="product-copy">
-                  <p class="eyebrow">Android app</p>
-                  <h4>Ferna</h4>
-                  <p>Identify plants and care for your garden.</p>
-                  <div class="product-actions">
-                    <a class="site-button" data-event="ferna_store_click" href="https://play.google.com/store/apps/details?id=com.oneleverlabs.ferna">Get it on Google Play</a>
-                    <a class="site-text-link" href="ferna-support.html" aria-label="Ferna support">Support</a>
-                  </div>
-                </div>
-                <div class="product-graphic" aria-hidden="true">
-                  <div class="product-icon">
-                    <img src="ferna-logo.webp" alt="" width="512" height="512">
-                  </div>
-                </div>
-              </li>
-              <li class="product-panel product-appniva">
-                <div class="product-copy">
-                  <p class="eyebrow">Web app · Friends alpha</p>
-                  <h4>Appniva</h4>
-                  <p>Turn an idea or checklist into a web app.</p>
-                  <div class="product-actions">
-                    <a class="site-button" href="appniva.html">Read the Appniva guide</a>
-                  </div>
-                </div>
-                <div class="product-graphic" aria-hidden="true">
-                  <div class="app-preview"><span></span></div>
-                </div>
-              </li>
-            </ul>
-          </section>
-
-          <section class="product-category" id="extension-panel" aria-labelledby="extension-heading">
-            <h3 class="product-category-heading" id="extension-heading">Web extension</h3>
-            <ul class="product-list" role="list">
-              <li class="product-panel product-zonedin">
-                <div class="product-copy">
-                  <p class="eyebrow">Chrome extension</p>
-                  <h4>ZonedIn</h4>
-                  <p>Time your focus, track tasks, and block distractions.</p>
-                  <div class="product-actions">
-                    <a class="site-button" data-event="zonedin_store_click" href="https://chromewebstore.google.com/detail/zonedin/pcmlpogpbohchepdofenikiedbhgnaof">Add to Chrome</a>
-                  </div>
-                </div>
-                <div class="product-graphic" aria-hidden="true">
-                  <div class="focus-dial"><span></span></div>
-                </div>
-              </li>
-            </ul>
-          </section>
-
-          <section class="product-category" id="tools-panel" aria-labelledby="tools-heading">
-            <h3 class="product-category-heading" id="tools-heading">Tools</h3>
-            <ul class="product-list" role="list">
-              <li class="product-panel product-workout">
-                <div class="product-copy">
-                  <p class="eyebrow">Training</p>
-                  <h4>OLL Workout Plan</h4>
-                  <p>Seven days of workouts with a free 12-week tracker.</p>
-                  <div class="product-actions">
-                    <a class="site-button" data-event="workout_open" href="tools/workout.html">Open Workout Plan</a>
-                  </div>
-                </div>
-                <div class="product-graphic" aria-hidden="true">
-                  <div class="weight"><span></span><span></span></div>
-                </div>
-              </li>
-              <li class="product-panel calories-art">
-                <div class="product-copy">
-                  <p class="eyebrow">Nutrition</p>
-                  <h4>BMR &amp; Daily Calories</h4>
-                  <p>Estimate resting and daily calorie needs.</p>
-                  <div class="product-actions">
-                    <a class="site-button" data-event="bmr_open" href="tools/bmr.html">Open BMR Calculator</a>
-                  </div>
-                </div>
-                <div class="product-graphic" aria-hidden="true">
-                  <div class="focus-dial"><span></span></div>
-                </div>
-              </li>
-            </ul>
-          </section>
-        </div>
+        <ul class="portfolio-grid" role="list">
+          <li class="portfolio-card product-workout" id="workout" data-spotlight-product="Workout">
+            <div class="portfolio-art" aria-hidden="true">
+              <div class="weight"><span></span><span></span></div>
+            </div>
+            <div class="portfolio-copy">
+              <p class="portfolio-kind">Training · Web</p>
+              <h4 data-product-name>OLL Workout Plan</h4>
+              <p data-product-description>Seven days of workouts with a free 12-week tracker.</p>
+              <div class="portfolio-links">
+                <a data-product-action data-event="workout_open" href="tools/workout.html">Open Workout Plan</a>
+              </div>
+            </div>
+          </li>
+          <li class="portfolio-card product-bmr" id="bmr" data-spotlight-product="BMR">
+            <div class="portfolio-art" aria-hidden="true">
+              <div class="calculator"><span></span></div>
+            </div>
+            <div class="portfolio-copy">
+              <p class="portfolio-kind">Nutrition · Web</p>
+              <h4 data-product-name>BMR &amp; Daily Calories</h4>
+              <p data-product-description>Estimate resting and daily calorie needs.</p>
+              <div class="portfolio-links">
+                <a data-product-action data-event="bmr_open" href="tools/bmr.html">Open BMR Calculator</a>
+              </div>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section class="studio-section" id="about" aria-labelledby="about-title" tabindex="-1">
       <div class="site-wrap studio-summary" id="what-we-build" tabindex="-1">
         <h2 id="about-title">The studio.</h2>
-        <p id="approach">One Lever Labs is an independent software studio in New Jersey.</p>
+        <p id="approach">One Lever Labs builds independent apps, games, and web tools.</p>
       </div>
     </section>
 
     <div class="site-wrap contact-grid">
       <section class="contact-panel" id="contact" aria-labelledby="contact-title" tabindex="-1">
         <h2 id="contact-title">Say <em>hello.</em></h2>
-        <a class="contact-email" href="mailto:abhijeet@oneleverlabs.com">abhijeet@oneleverlabs.com</a>
+        <a class="contact-email" href="mailto:abhijeet@oneleverlabs.com">Email One Lever Labs</a>
       </section>
 
       <section class="updates-panel" data-updates="homepage" aria-label="Product updates">
@@ -186,12 +210,11 @@
     <div class="site-wrap footer-inner">
       <div class="footer-brand">
         <a href="index.html">One Lever Labs LLC</a>
-        <span>New Jersey, United States</span>
       </div>
       <nav aria-label="Footer navigation">
         <a href="ferna-support.html">Ferna support</a>
         <a href="zonedin-web-extension-privacy.html">ZonedIn privacy</a>
-        <a href="mini-grid-privacy.html">Mini Grid privacy</a>
+        <a href="mini-grid-privacy.html">MiniGrid privacy</a>
         <a href="appniva.html">Appniva guide</a>
       </nav>
       <p>© <span data-year>2026</span> One Lever Labs LLC</p>
