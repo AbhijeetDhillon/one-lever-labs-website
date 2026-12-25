@@ -1,0 +1,4 @@
+User-agent: Google-adstxt
+User-agent: Mediapartners-Google
+User-agent: Googlebot
+Disallow:
